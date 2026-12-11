@@ -23,7 +23,7 @@ requirements:
   build:
     - meson
     - ninja
-    - pkg-config
+    - pkgconf
     - pthread-stubs
     - {{ stdlib('c') }}
     - {{ compiler('c') }}
