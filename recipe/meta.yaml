@@ -25,6 +25,7 @@ requirements:
     - ninja
     - pkg-config
     - pthread-stubs
+    - {{ stdlib('c') }}
     - {{ compiler('c') }}
   host:
     - at-spi2-core
