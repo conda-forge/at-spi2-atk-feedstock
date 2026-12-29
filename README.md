@@ -9,15 +9,10 @@ Package license: LGPL-2.1-or-later
 
 Summary: bridge for AT-SPI and ATK accessibility technologies
 
-Development: https://gitlab.gnome.org/GNOME/at-spi2-atk
+Development: https://gitlab.gnome.org/GNOME/at-spi2-core
 
-This package includes libatk-bridge, a library that bridges ATK to the new
-D-Bus based AT-SPI, as well as a corresponding module for gtk+ 2.x. Gtk+ 3.x
-now links against libatk-bridge directly rather than requiring it to be loaded
-as a module.
-
-These libraries depend on the at-spi2-core code that contains the daemon for
-registering applications, D-Bus helper libraries and the AT-SPI D-Bus specifications.
+at-spi2-atk was merged into at-spi2-core upstream. This is an empty
+package that depends on at-spi2-core, which provides libatk-bridge.
 
 
 Current build status
