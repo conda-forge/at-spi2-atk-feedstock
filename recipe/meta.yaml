@@ -9,6 +9,7 @@ package:
   name: {{ name|lower }}
   version: {{ version }}
 
+# only needed for the license file
 source:
   url: https://download.gnome.org/sources/{{ name }}/{{ version_majmin }}/{{ name }}-{{ version }}.tar.xz
   sha256: cfa008a5af822b36ae6287f18182c40c91dd699c55faa38605881ed175ca464f
@@ -20,19 +21,10 @@ build:
     - {{ pin_subpackage('at-spi2-atk', max_pin='x') }}
 
 requirements:
-  build:
-    - meson <0.58
-    - ninja
-    - pkgconf
-    - pthread-stubs
-    - {{ stdlib('c') }}
-    - {{ compiler('c') }}
-  host:
-    - at-spi2-core
-    - atk
-    - dbus
-    - glib
-    - gobject-introspection
+  run:
+    # at-spi2-atk was merged into at-spi2-core upstream, so this package
+    # is empty and only pulls in at-spi2-core, which ships the same files.
+    - at-spi2-core >=2.58.3
 
 test:
   commands:
@@ -46,14 +38,9 @@ about:
   license_file: COPYING
   summary: 'bridge for AT-SPI and ATK accessibility technologies'
   description: |
-    This package includes libatk-bridge, a library that bridges ATK to the new
-    D-Bus based AT-SPI, as well as a corresponding module for gtk+ 2.x. Gtk+ 3.x
-    now links against libatk-bridge directly rather than requiring it to be loaded
-    as a module.
-
-    These libraries depend on the at-spi2-core code that contains the daemon for
-    registering applications, D-Bus helper libraries and the AT-SPI D-Bus specifications.
-  dev_url: https://gitlab.gnome.org/GNOME/at-spi2-atk
+    at-spi2-atk was merged into at-spi2-core upstream. This is an empty
+    package that depends on at-spi2-core, which provides libatk-bridge.
+  dev_url: https://gitlab.gnome.org/GNOME/at-spi2-core
 
 extra:
   recipe-maintainers:
